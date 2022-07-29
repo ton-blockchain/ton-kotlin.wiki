@@ -1,6 +1,4 @@
-# Ton-Kotlin documentation
-
-Ton-Kotlin is a cross-platform Software Development Kit for [The Open Network](https://ton.org) (TON) written from
+TON-Kotlin is a cross-platform Software Development Kit for [The Open Network](https://ton.org) (TON) written from
 scratch in Kotlin. It aims to provide developers with an easy way to interact with the network, the blockchain and
 its services while fully embracing concepts outlined in [TON whitepaper](https://ton-blockchain.github.io/docs/ton.pdf)
 and supporting documentation, namely [TON Blockchain](https://ton-blockchain.github.io/docs/tblkch.pdf) and
