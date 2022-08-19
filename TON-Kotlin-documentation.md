@@ -11,6 +11,7 @@ More about ADNL: [TON Whitepaper, section 3.1](https://ton-blockchain.github.io/
 
 ## ton-api
 Contains all structures from TL scheme:
+
 https://github.com/ton-blockchain/ton/blob/master/tl/generate/scheme/ton_api.tl
 
 ## ton-bitstring
@@ -68,6 +69,7 @@ require(a == c) // Success
 
 ## ton-block
 Contains all structures from TL-B scheme:
+
 https://github.com/ton-blockchain/ton/blob/master/crypto/block/block.tlb
 
 ## ton-boc
@@ -239,6 +241,7 @@ Example usage:
 
 ## ton-lite-api
 Contains all structures from TL scheme:
+
 https://github.com/ton-blockchain/ton/blob/master/tl/generate/scheme/lite_api.tl
 
 ## ton-mnemonic
@@ -271,9 +274,3 @@ assertEquals(
     seed    
 )
 ```
-
-## ton-smartcontract
-
-## ton-tl
-
-## ton-tlb
