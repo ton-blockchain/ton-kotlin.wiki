@@ -5,10 +5,13 @@ and supporting documentation, namely [TON Blockchain](https://ton-blockchain.git
 [TON Virtual Machine](https://ton-blockchain.github.io/docs/tvm.pdf).
 
 ## ton-adnl
+Abstract Datagram Networking Layer Protocol implementation
+
+More about ADNL: [TON Whitepaper, section 3.1](https://ton-blockchain.github.io/docs/ton.pdf)
 
 ## ton-api
-
-## ton-bigint
+Contains all structures from TL scheme:
+https://github.com/ton-blockchain/ton/blob/master/tl/generate/scheme/ton_api.tl
 
 ## ton-bitstring
 
@@ -64,6 +67,8 @@ require(a == c) // Success
 ```
 
 ## ton-block
+Contains all structures from TL-B scheme:
+https://github.com/ton-blockchain/ton/blob/master/crypto/block/block.tlb
 
 ## ton-boc
 
@@ -210,9 +215,62 @@ each node and assembles simpler key-value representation.
 Implementing interfaces outlined in **ton-lite-api**, this module provides a way to interact with lite-servers over ADNL
 protocol, with many convenience functions added for most common scenarios.
 
+Example usage:
+```kotlin
+    val config = Json.decodeFromString<LiteClientConfigGlobal>(
+        URL("https://ton.org/global-config.json").readText()
+    )
+    val liteClient = LiteClient(config)
+
+    // Get last masterchain block ID
+    val lastBlockId = liteClient.getLastBlockId()
+
+    // Get block by ID until it appears in the database on the light server
+    val block: Block
+    while (true) {
+        block = liteClient.getBlock(lastBlockId) ?: continue
+        break
+    }
+
+    // Print block seq_no from TL-B scheme: 
+    // https://github.com/ton-blockchain/ton/blob/36fbe3a2acda90fb92826b114e71ac08a8e53438/crypto/block/block.tlb#L442
+    println(block.info.seq_no)
+```
+
 ## ton-lite-api
+Contains all structures from TL scheme:
+https://github.com/ton-blockchain/ton/blob/master/tl/generate/scheme/lite_api.tl
 
 ## ton-mnemonic
+Generate random mnemonic:
+```kotlin
+val mnemonic = Mnemonic.generate()
+println(mnemonic)
+```
+
+Generate random mnemonic with password:
+```kotlin
+val mnemonic = Mnemonic.generate(password = "password")
+println(mnemonic)
+```
+
+Mnemonic to seed:
+```kotlin
+val seed = Mnemonic.toSeed(arrayOf("kangaroo", "hen", "toddler", "resist")
+assertEquals(
+    hex("a356fc9b35cb9b463adf65b2414bbebcec1d0d0d99fc4fc14e259395c128022d"),
+    seed
+)
+```
+
+Mnemonic to seed with password:
+```kotlin
+val seed = Mnemonic.toSeed(arrayOf("deal", "wrap", "runway", "possible"), "password")
+assertEquals(
+    hex("3078a0d183d0f0e88c4f8a5979590612f230a3228912838b66bcc9e9053b2584"),
+    seed    
+)
+```
 
 ## ton-smartcontract
 
