@@ -1,4 +1,4 @@
-# Simple application using the Ton-Kotlin library
+# Simple application using the TON Kotlin SDK
 
 ***
 Example: [https://github.com/MrKamenAdmin/getBalance-TonBlockchain](https://github.com/MrKamenAdmin/getBalance-TonBlockchain)
