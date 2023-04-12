@@ -37,7 +37,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'org.ton:ton-kotlin-jvm:0.2.16'
+    implementation 'org.ton:ton-kotlin-jvm:0.3.0'
 }
 ```
 
