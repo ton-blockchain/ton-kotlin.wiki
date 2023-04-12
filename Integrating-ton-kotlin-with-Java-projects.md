@@ -20,6 +20,11 @@ To add dependencies to the pom.xml file:
         <artifactId>ton-kotlin-jvm</artifactId>
         <version>0.3.0-SNAPSHOT</version>
     </dependency>
+    <dependency>
+        <groupId>org.jetbrains.kotlin</groupId>
+        <artifactId>kotlin-stdlib-jdk8</artifactId>
+        <version>1.8.20</version>
+    </dependency>
 </dependencies>
 ```
 
